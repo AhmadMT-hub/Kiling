@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>سنگر</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1d1a14">
+<style>
+*{margin:0;box-sizing:border-box;user-select:none;-webkit-user-select:none}
+html,body{height:100%;overflow:hidden;background:#1d1a14;color:#e8dfc8;font-family:Vazirmatn,Tahoma,sans-serif;touch-action:none}
+canvas{display:block}
+#hud{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(16px,env(safe-area-inset-right));text-shadow:0 1px 3px #000;pointer-events:none;line-height:1.8}
+#joy{position:fixed;left:max(28px,env(safe-area-inset-left));bottom:28px;width:130px;height:130px;border-radius:50%;border:2px solid #e8dfc880;background:#0004}
+#knob{position:absolute;left:37px;top:37px;width:52px;height:52px;border-radius:50%;background:#e8dfc8cc}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;padding:24px;background:#1d1a14ee;z-index:5}
+.screen[hidden]{display:none}
+h1{font-size:46px;color:#d9a441}
+button{font:bold 18px Vazirmatn,Tahoma,sans-serif;padding:12px 38px;border:0;border-radius:4px;background:#6b7340;color:#fff}
+#rotate{display:none;z-index:9}
+@media (orientation:portrait){#rotate{display:flex}}
+</style></head><body>
+<div id="hud"></div>
+<div id="joy"><div id="knob"></div></div>
+<div class="screen" id="menu"><h1 id="title">سنگر</h1><p id="msg">گوی سمت چپ برای حرکت است. برای نگاه کردن، انگشتت را روی سمت راست صفحه بکش.</p><button id="start">شروع بازی</button></div>
+<div class="screen" id="rotate"><p>گوشی را افقی بگیر.</p></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="levels.js"></script><script src="game.js"></script>
+</body></html>
