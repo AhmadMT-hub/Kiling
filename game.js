@@ -65,7 +65,7 @@ L.map.forEach((row,z)=>[...row].forEach((ch,x)=>{
   for(const u of [-1.48,0,1.48])put('post',u,1.15,0,ry);
   for(let layer=0;layer<2;layer++)for(let i=0;i<6-layer;i++){
    const [px,pz]=at2(-1.3+i*.52+layer*.26,.62);
-   if(!open(px,pz))add('bag',px,ground(px,pz)+.1+layer*.23,pz,ry+(hash(px,pz)-.5)*.18)}
+   if(!open(px,pz)&&dist(px,pz)>.55)add('bag',px,ground(px,pz)+.1+layer*.23,pz,ry+(hash(px,pz)-.5)*.18)}
  });
 }));
 const wood=pbr('WoodSiding006'),iron=pbr('CorrugatedSteel009',.6);iron.side=THREE.DoubleSide;wood.color.set(0xb4a89c);iron.color.set(0xa89484);
@@ -122,7 +122,7 @@ renderer.setAnimationLoop(now=>{
   if(free(pos.x,pos.z+dz))pos.z+=dz;
   bob+=Math.hypot(jx,jy)*dt*9;
   const d=Math.hypot(end.x-pos.x,end.z-pos.z);
-  $('hud').textContent=missing?`بافت پیدا نشد: ${missing}`:`نسخه ۵ | ${L.name} | فاصله تا پرچم: ${fa(d)} متر`;
+  $('hud').textContent=missing?`بافت پیدا نشد: ${missing}`:`نسخه ۶ | ${L.name} | فاصله تا پرچم: ${fa(d)} متر`;
   if(d<1.2){playing=false;stopJoy();$('title').textContent='به پرچم رسیدی';$('msg').textContent=`زمان: ${fa(time)} ثانیه`;
    $('start').textContent='دوباره بازی کن';$('menu').hidden=false;reset()}
  }
