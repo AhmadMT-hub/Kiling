@@ -1,3 +1,4 @@
+addEventListener('error',e=>{const m=document.getElementById('msg');if(m)m.textContent='خطا: '+e.message});
 const C=3,TOP=2.2,$=id=>document.getElementById(id),L=LEVELS[0];
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.3));document.body.prepend(renderer.domElement);
@@ -23,6 +24,10 @@ const pbr=(name,metal=0)=>new THREE.MeshStandardMaterial({map:tex(name+'-Color.j
 const views=[];L.map.forEach((r,z)=>[...r].forEach((c,x)=>{if(c==='F')for(const [a,b] of [[1,0],[-1,0],[0,1],[0,-1]])if(!wall(x-a,z-b)&&wall(x+a,z+b))views.push([x,z,a,b])}));
 const open=(x,z)=>views.some(([i,j,a,b])=>{const u=(x-i*C)*a+(z-j*C)*b,v=Math.abs((x-i*C)*b-(z-j*C)*a);return u>1.4&&v<1.5+(u-1.5)*.8});
 // زمین و دیوارها
+function dist(x,z){const cx=Math.round(x/C),cz=Math.round(z/C);let d=9;
+ for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)if(!wall(cx+i,cz+j))
+  d=Math.min(d,Math.hypot(Math.max(Math.abs(x-(cx+i)*C)-1.5,0),Math.max(Math.abs(z-(cz+j)*C)-1.5,0)));
+ return d}
 function ground(x,z){const d=dist(x,z),n=noise(x*1.7,z*1.7),big=noise(x*.45,z*.45);
  let t=Math.min(Math.max((d-.05)/.45,0),1);
  let y=t*(TOP+(big-.5)*.16)+(n-.5)*(d>.6?.1:.04);
@@ -117,7 +122,7 @@ renderer.setAnimationLoop(now=>{
   if(free(pos.x,pos.z+dz))pos.z+=dz;
   bob+=Math.hypot(jx,jy)*dt*9;
   const d=Math.hypot(end.x-pos.x,end.z-pos.z);
-  $('hud').textContent=missing?`بافت پیدا نشد: ${missing}`:`نسخه ۴ | ${L.name} | فاصله تا پرچم: ${fa(d)} متر`;
+  $('hud').textContent=missing?`بافت پیدا نشد: ${missing}`:`نسخه ۵ | ${L.name} | فاصله تا پرچم: ${fa(d)} متر`;
   if(d<1.2){playing=false;stopJoy();$('title').textContent='به پرچم رسیدی';$('msg').textContent=`زمان: ${fa(time)} ثانیه`;
    $('start').textContent='دوباره بازی کن';$('menu').hidden=false;reset()}
  }
